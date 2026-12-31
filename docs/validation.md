@@ -115,7 +115,7 @@ Use the built local artifact and the existing model, with no cleanup fixture:
 
 ```bash
 JUJU_TEST_MODEL=localhost-localhost:admin/machine-observability-v3-reference \
-CHARM_PATH="$PWD/pyroscope-vm_amd64.charm" \
+CHARM_PATH="$PWD/pyroscope-vm_ubuntu@24.04-amd64.charm" \
 GRAFANA_APP=grafana-vm \
 TEST_COLLECTOR_UNIT=pyroscope-vm/0 \
 COLLECTOR_OTLP_HTTP_PORT=14318 \
@@ -130,3 +130,20 @@ The fixture can be stopped independently with
 collector upgrade is part of this work. Iris currently exposes Go pprof;
 collecting or converting it remains separate work. Neither interface publication
 nor the synthetic profile tests prove Iris-to-Pyroscope delivery.
+
+## Ubuntu 26.04
+
+Evidence date: 2026-12-31, on disposable local LXD machines with filesystem
+storage. A build of this repository on 26.04 ran beside the Charmhub stable
+release on 24.04, both with default config and Pyroscope 1.21.0.
+
+Both accepted a native pprof profile and returned its stack samples, answered
+`/ready` and `/metrics`, returned the same `health` action fields, generated the
+same config file and kept the profile across a reboot. Right after the reboot
+both charms reported `Waiting for Pyroscope readiness`. On 26.04, `alloy-sub`
+related, added a scrape target for Pyroscope and read its journal (no metrics or
+log sink was related), and a charm refresh did not restart Pyroscope or lose the
+profile.
+
+S3 storage, OTLP ingestion, the Grafana and profiling relations and the
+retained-model integration suite were not exercised on 26.04.

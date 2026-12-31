@@ -1,7 +1,8 @@
 # Development
 
 Python dependencies and tooling live in `pyproject.toml` and the committed
-`uv.lock`. Use Python 3.12 for Ubuntu 24.04 parity.
+`uv.lock`. Use Python 3.12 for Ubuntu 24.04 parity, and set
+`UV_PYTHON=3.14` to run the tests as on Ubuntu 26.04.
 
 ```bash
 uv sync --locked --group dev --python 3.12
@@ -24,7 +25,7 @@ directory and retains test profiles. Existing backend data is not erased.
 
 ```bash
 JUJU_TEST_MODEL=localhost-localhost:admin/machine-observability-v3-reference \
-CHARM_PATH="$PWD/pyroscope-vm_amd64.charm" \
+CHARM_PATH="$PWD/pyroscope-vm_ubuntu@24.04-amd64.charm" \
 GRAFANA_APP=grafana-vm \
 uv run tox -e integration
 ```
@@ -55,9 +56,9 @@ must be recorded in docs/validation.md. No custom collector ships in the charm.
 ## Publication
 
 GitHub Actions `release.yml` follows Loki VM's release pipeline and runs only
-through `workflow_dispatch`. It builds Ubuntu 24.04 amd64 in managed LXD,
+through `workflow_dispatch`. It builds Ubuntu 24.04 and 26.04 amd64 in managed LXD,
 uploads and releases to Charmhub `latest/edge`, then creates the matching GitHub
-release with the `.charm` artifact. `CHARMHUB_TOKEN` is a repository Actions
+release with both `.charm` artifacts. `CHARMHUB_TOKEN` is a repository Actions
 secret scoped to `pyroscope-vm` and `latest/edge`. It must be renewed before
 its configured expiration. The release workflow reads it through
 `CHARMCRAFT_AUTH`; never put the token in source or logs.

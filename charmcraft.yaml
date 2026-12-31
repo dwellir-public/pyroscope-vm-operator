@@ -6,9 +6,9 @@ description: |
   Dwellir machine charm for Grafana Pyroscope. Receives native Pyroscope and
   OTLP profiles, publishes a Grafana datasource and v3 machine observability.
   Supports one monolithic unit with persistent local or S3-backed storage.
-base: ubuntu@24.04
 platforms:
-  amd64:
+  ubuntu@24.04:amd64:
+  ubuntu@26.04:amd64:
 parts:
   charm:
     plugin: uv
