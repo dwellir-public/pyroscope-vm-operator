@@ -5,7 +5,7 @@ native Pyroscope HTTP and OpenTelemetry OTLP gRPC, and publishes a Grafana
 profiling datasource. The charm follows the Loki VM package, systemd and
 configuration-management patterns.
 
-The first release supports one monolithic unit on Ubuntu 24.04 amd64, with
+The charm supports one monolithic unit on Ubuntu 24.04 or 26.04 amd64, with
 filesystem storage or a related S3 bucket. It pins Pyroscope 1.21.0. Pyroscope
 2.x storage architecture migration and clustering are outside this release.
 
@@ -20,13 +20,14 @@ juju deploy pyroscope-vm --channel latest/edge
 Build in Charmcraft's managed LXD environment:
 
 ```bash
-charmcraft pack
-juju deploy ./pyroscope-vm_amd64.charm pyroscope-vm
+charmcraft pack --platform ubuntu@24.04:amd64
+juju deploy ./pyroscope-vm_ubuntu@24.04-amd64.charm pyroscope-vm
 juju integrate opentelemetry-collector:send-profiles pyroscope-vm:profiling
 juju integrate grafana-vm:grafana-source pyroscope-vm:grafana-source
 ```
 
-Select the actual generated artifact filename if Charmcraft uses another name.
+For Ubuntu 26.04, use `26.04` in both commands. A plain `charmcraft pack` builds
+one file per supported Ubuntu version.
 For object storage, use a dedicated bucket through the standard relation:
 
 ```bash

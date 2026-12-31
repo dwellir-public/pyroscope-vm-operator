@@ -43,7 +43,7 @@ def stack(tmp_path_factory):
             pytest.fail("Refusing to refresh an application using another charm")
         juju.refresh(app, path=artifact.resolve())
     else:
-        juju.deploy(artifact.resolve(), app=app, base="ubuntu@24.04")
+        juju.deploy(artifact.resolve(), app=app)
     juju.wait(lambda status: jubilant.all_active(status, app))
     integrate_existing(juju, app, before)
     juju.wait(lambda status: jubilant.all_active(status, app))
